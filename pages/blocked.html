@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Blocked</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <p class="eyebrow">Access Blocked</p>
+        <h1>Potential scam detected</h1>
+        <p id="summary" class="summary">
+          Sentinel Web Guard blocked this page while it reviewed a high-risk verdict.
+        </p>
+
+        <dl class="facts">
+          <div>
+            <dt>URL</dt>
+            <dd id="blocked-url">Unknown</dd>
+          </div>
+          <div>
+            <dt>Risk score</dt>
+            <dd id="score">-</dd>
+          </div>
+          <div>
+            <dt>Google report</dt>
+            <dd id="report-status">Not attempted</dd>
+          </div>
+        </dl>
+
+        <section class="card">
+          <h2>Why it was blocked</h2>
+          <ul id="reasons" class="reasons"></ul>
+        </section>
+
+        <div class="actions">
+          <button id="proceed-once" class="ghost" type="button">Proceed once</button>
+          <button id="open-report" class="ghost" type="button">Open Google report</button>
+          <button id="go-back" class="primary" type="button">Go back</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="blocked.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+iframe[src*="doubleclick"],
+iframe[src*="googlesyndication"],
+iframe[src*="taboola"],
+iframe[src*="outbrain"],
+[id*="ad-"],
+[class*=" ad-"],
+[class^="ad-"],
+[class*="sponsor"],
+[class*="banner-ad"],
+[data-ad],
+.advertisement,
+.sponsored {
+  display: none !important;
+}
+
+body::before {
+  content: "Enhanced Adblock active on this page";
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2147483647;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff6f1;
+  background: rgba(104, 34, 19, 0.88);
+  font: 12px/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}

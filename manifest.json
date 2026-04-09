@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Sentinel Web Guard",
+  "version": "0.1.0",
+  "description": "Analyzes visited sites with OpenAI, blocks likely scam pages, and hardens likely spam pages with enhanced ad blocking.",
+  "permissions": [
+    "declarativeNetRequest",
+    "notifications",
+    "scripting",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.openai.com/*",
+    "https://www.google.com/*",
+    "https://search.google.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Sentinel Web Guard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/blocked.css",
+        "pages/blocked.html",
+        "pages/blocked.js",
+        "src/injected.js",
+        "styles/enhanced-adblock.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

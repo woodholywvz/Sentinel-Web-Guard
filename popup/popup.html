@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentinel Web Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Browser Safety</p>
+        <h1>Sentinel Web Guard</h1>
+        <p class="lede">
+          Uses OpenAI <code>gpt-5.4-mini</code> to classify visited sites as safe,
+          scam, or spam.
+        </p>
+      </section>
+
+      <form id="settings-form" class="card">
+        <label class="field">
+          <span>OpenAI API key</span>
+          <input
+            id="apiKey"
+            name="apiKey"
+            type="password"
+            autocomplete="off"
+            placeholder="sk-..."
+          />
+        </label>
+
+        <div class="grid">
+          <label class="toggle">
+            <input id="autoAnalyze" name="autoAnalyze" type="checkbox" />
+            <span>Auto-analyze visited sites</span>
+          </label>
+          <label class="toggle">
+            <input id="autoReportScams" name="autoReportScams" type="checkbox" />
+            <span>Best-effort Google scam reporting</span>
+          </label>
+          <label class="toggle">
+            <input id="adblockOnSpam" name="adblockOnSpam" type="checkbox" />
+            <span>Enhanced Adblock on spam sites</span>
+          </label>
+          <label class="toggle">
+            <input id="backendCacheEnabled" name="backendCacheEnabled" type="checkbox" />
+            <span>Use MySQL/XAMPP verdict cache</span>
+          </label>
+        </div>
+
+        <div class="thresholds single">
+          <label class="field">
+            <span>XAMPP API base URL</span>
+            <input
+              id="backendBaseUrl"
+              name="backendBaseUrl"
+              type="url"
+              placeholder="http://localhost/sentinel-web-guard/api"
+            />
+          </label>
+        </div>
+
+        <div class="thresholds single">
+          <label class="field">
+            <span>Shared token for PHP API (optional)</span>
+            <input
+              id="backendSharedToken"
+              name="backendSharedToken"
+              type="password"
+              autocomplete="off"
+              placeholder="optional shared token"
+            />
+          </label>
+        </div>
+
+        <div class="thresholds">
+          <label class="field compact">
+            <span>Scam block threshold</span>
+            <input id="scamThreshold" name="scamThreshold" type="number" min="1" max="100" />
+          </label>
+          <label class="field compact">
+            <span>Spam Adblock threshold</span>
+            <input id="spamThreshold" name="spamThreshold" type="number" min="1" max="100" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">Save</button>
+          <span id="save-status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section class="card history">
+        <div class="section-head">
+          <h2>Recent verdicts</h2>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

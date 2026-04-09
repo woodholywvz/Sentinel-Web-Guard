@@ -1,0 +1,42 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Temporary office files
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.xls
+~$*.pptx
+~$*.ppt
+
+# Logs and archives
+*.log
+*.tmp
+*.temp
+*.zip
+
+# JavaScript tooling
+node_modules/
+dist/
+build/
+coverage/
+.parcel-cache/
+.turbo/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local PHP/XAMPP config and runtime files
+backend-xampp/api/config.php
+backend-xampp/api/*.local.php
+backend-xampp/api/error.log
+
+# Dependency and cache directories
+vendor/
+.cache/

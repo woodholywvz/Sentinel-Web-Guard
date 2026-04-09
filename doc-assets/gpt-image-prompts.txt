@@ -1,0 +1,11 @@
+ERD prompt
+Model: GPT Image 1.5
+Create a clean professional entity relationship diagram for a browser safety system called Sentinel Web Guard. White background, academic documentation style, blue and green accent colors, readable typography, rectangular entities with relationship connectors. Entities: site_hosts(id PK, hostname unique, created_at, updated_at), site_verdicts(id PK, site_id FK, url, category, score, confidence, summary, recommended_action, report_status, report_worthy, source, analyzed_at, cache_until, served_count, last_served_at, is_current, created_at), site_verdict_reasons(id PK, verdict_id FK, sort_order, reason_text), site_verdict_tactics(id PK, verdict_id FK, sort_order, tactic_code). Show one-to-many from site_hosts to site_verdicts, and one-to-many from site_verdicts to site_verdict_reasons and site_verdict_tactics. High readability, no decorative clutter.
+
+DFD prompt
+Model: GPT Image 1.5
+Create a clean context-level and main-flow data flow diagram for a Chrome browser extension called Sentinel Web Guard. White background, academic report style, modern flat design. External entities: User, Visited Website, OpenAI API, Google Safe Browsing, Local XAMPP/MySQL Cache. Central process: Browser Extension. Show flows for page signals, cache lookup, summarized evidence to OpenAI, classification result back, scam reporting to Google, and final warning/adblock response to user. The diagram should look like a formal software engineering deliverable, not like clip art.
+
+Flowchart prompt
+Model: GPT Image 1.5
+Create a professional software process flowchart for Sentinel Web Guard on a white background. Steps: User opens webpage -> collect signals -> lookup local cache -> decision cached verdict available? yes -> apply cached verdict. no -> run local heuristics and OpenAI classification -> decision final category? scam -> block site and queue Google report; spam -> enable enhanced adblock; safe -> allow page. Clean arrows, decision diamonds, readable text, formal academic documentation style.
